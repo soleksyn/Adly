@@ -1,0 +1,29 @@
+# ─── .NET build output ────────────────────────────────────────
+**/bin/
+**/obj/
+*.user
+*.suo
+.vs/
+.idea/
+
+# ─── .NET secrets & config overrides ─────────────────────────
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/secrets.json
+
+# ─── Frontend ─────────────────────────────────────────────────
+client/node_modules/
+client/dist/
+client/.env
+client/.env.local
+client/.env.*.local
+
+# ─── OS / editor ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+desktop.ini
+
+# ─── Misc ─────────────────────────────────────────────────────
+build_errors.txt
+test_image.png
