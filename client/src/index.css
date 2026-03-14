@@ -12,7 +12,7 @@
   --color-mint-700: var(--color-emerald-700);
   --color-mint-800: var(--color-emerald-800);
   --color-mint-900: var(--color-emerald-900);
-  
+
   --color-primary: #00C896;
   --color-primary-hover: #00A87A;
   --color-dark: #0f1f18;
@@ -25,12 +25,31 @@
     background-color: #f6fefb;
     color: #1A202C;
   }
+
+  /* Prevent browser link color bleeding into wrapped card content */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Focus rings instead of hard borders */
+  button:focus-visible, input:focus, select:focus, textarea:focus {
+    outline: 2px solid rgba(0, 200, 150, 0.4);
+    outline-offset: 1px;
+  }
 }
 
 @layer utilities {
+  .shadow-soft {
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+  }
+  .shadow-soft-hover {
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.08);
+  }
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
   .hide-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;

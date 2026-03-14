@@ -23,6 +23,8 @@ const RegisterSchema = Yup.object().shape({
     .required('Password is required'),
 });
 
+const inputBase = 'w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all';
+
 const calculateStrength = (pass) => {
   if (!pass) return 0;
   let score = 0;
@@ -73,7 +75,7 @@ export default function Register() {
           <p className="text-sm text-gray-400">Join Adly and post your first ad today</p>
         </div>
 
-        <div className="bg-white rounded-2xl p-8 border border-[var(--color-primary-border)]">
+        <div className="bg-white rounded-2xl p-8 shadow-soft">
           {serverError && (
             <div className="rounded-[14px] px-4 py-3 mb-5 text-sm bg-red-50 text-red-500">{serverError}</div>
           )}
@@ -85,17 +87,20 @@ export default function Register() {
                 <Form className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium mb-1.5 text-gray-600">Name</label>
-                    <Field name="name" as={Input} type="text" placeholder="Your Name" hasError={errors.name && touched.name} />
+                    <Field name="name" type="text" placeholder="Your Name"
+                      className={`${inputBase} bg-gray-50 ${errors.name && touched.name ? 'border-red-400' : ''}`} />
                     <ErrorMessage name="name" component="div" className="text-red-400 text-xs mt-1" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-1.5 text-gray-600">Email</label>
-                    <Field name="email" as={Input} type="email" placeholder="email@example.com" hasError={errors.email && touched.email} />
+                    <Field name="email" type="email" placeholder="email@example.com"
+                      className={`${inputBase} bg-gray-50 ${errors.email && touched.email ? 'border-red-400' : ''}`} />
                     <ErrorMessage name="email" component="div" className="text-red-400 text-xs mt-1" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-1.5 text-gray-600">Password</label>
-                    <Field name="password" as={Input} type="password" placeholder="At least 6 chars, 1 letter, 1 number" hasError={errors.password && touched.password} />
+                    <Field name="password" type="password" placeholder="At least 6 chars, 1 letter, 1 number"
+                      className={`${inputBase} bg-gray-50 ${errors.password && touched.password ? 'border-red-400' : ''}`} />
                     
                     {/* Password Strength Meter */}
                     {values.password && (

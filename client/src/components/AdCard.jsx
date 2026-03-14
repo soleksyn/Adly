@@ -19,7 +19,7 @@ export default function AdCard({ ad }) {
   return (
     <Link
       to={`/ads/${ad.id}`}
-      className="block bg-white rounded-2xl transition-all hover:shadow-md hover:-translate-y-0.5 overflow-hidden flex flex-col h-full group p-5 relative border border-[var(--color-primary-border)]"
+      className="block bg-white rounded-2xl transition-all shadow-soft hover:shadow-soft-hover hover:-translate-y-1 overflow-hidden flex flex-col h-full group p-5 relative"
     >
       <div className="flex flex-col h-full">
         {/* Title row: title + type badge + heart */}

@@ -10,7 +10,7 @@ export default function Navbar() {
   const isHome = location.pathname === '/ads';
 
   return (
-    <nav className="bg-white border-b border-[var(--color-primary-border)] shadow-sm sticky top-0 z-50">
+    <nav className="sticky top-0 z-50 bg-white transition-all shadow-sm">
       <div className="max-w-[1400px] mx-auto px-6 py-3 flex items-center gap-4">
 
         <Link to={user ? '/ads' : '/'} className="hover:opacity-80 transition-opacity shrink-0">

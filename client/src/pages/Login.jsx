@@ -12,6 +12,8 @@ const LoginSchema = Yup.object().shape({
   password: Yup.string().min(6, 'Password is at least 6 characters').required('Password is required'),
 });
 
+const inputBase = 'w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all';
+
 export default function Login() {
   const [serverError, setServerError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -40,7 +42,7 @@ export default function Login() {
           <p className="text-sm text-gray-400">Log in to manage your ads</p>
         </div>
 
-        <div className="bg-white rounded-2xl p-8 border border-[var(--color-primary-border)]">
+        <div className="bg-white rounded-2xl p-8 shadow-soft">
           {serverError && (
             <div className="rounded-[14px] px-4 py-3 mb-5 text-sm bg-red-50 text-red-500">{serverError}</div>
           )}
@@ -50,13 +52,15 @@ export default function Login() {
               <Form className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium mb-1.5 text-gray-600">Email</label>
-                  <Field name="email" as={Input} type="email" placeholder="email@example.com" hasError={errors.email && touched.email} />
+                  <Field name="email" type="email" placeholder="email@example.com"
+                    className={`${inputBase} bg-gray-50`} />
                   <ErrorMessage name="email" component="div" className="text-red-400 text-xs mt-1" />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium mb-1.5 text-gray-600">Password</label>
-                  <Field name="password" as={Input} type="password" placeholder="••••••••" hasError={errors.password && touched.password} />
+                  <Field name="password" type="password" placeholder="••••••••"
+                    className={`${inputBase} bg-gray-50`} />
                   <ErrorMessage name="password" component="div" className="text-red-400 text-xs mt-1" />
                 </div>
 
