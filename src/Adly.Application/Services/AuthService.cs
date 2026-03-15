@@ -7,6 +7,7 @@ using Adly.Application.Interfaces;
 using Adly.Domain.Entities;
 using Adly.Domain.Interfaces;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Adly.Application.Services;
@@ -15,18 +16,23 @@ public class AuthService : IAuthService
 {
     private readonly IUserRepository _userRepository;
     private readonly IConfiguration _config;
+    private readonly ILogger<AuthService> _logger;
 
-    public AuthService(IUserRepository userRepository, IConfiguration config)
+    public AuthService(IUserRepository userRepository, IConfiguration config, ILogger<AuthService> logger)
     {
         _userRepository = userRepository;
         _config = config;
+        _logger = logger;
     }
 
     public async Task<AuthResponseDto> RegisterAsync(RegisterDto dto)
     {
         var existing = await _userRepository.GetByEmailAsync(dto.Email);
         if (existing != null)
+        {
+            _logger.LogWarning("Registration failed: user with email {Email} already exists", dto.Email);
             throw new Exception("User with this email already exists");
+        }
 
         var user = new User
         {
@@ -36,6 +42,7 @@ public class AuthService : IAuthService
         };
 
         user = await _userRepository.CreateAsync(user);
+        _logger.LogInformation("User {UserId} registered with email {Email}", user.Id, user.Email);
 
         return new AuthResponseDto
         {
@@ -50,7 +57,12 @@ public class AuthService : IAuthService
     {
         var user = await _userRepository.GetByEmailAsync(dto.Email);
         if (user == null || !VerifyPassword(dto.Password, user.PasswordHash))
+        {
+            _logger.LogWarning("Login failed for email {Email}", dto.Email);
             throw new Exception("Invalid email or password");
+        }
+
+        _logger.LogInformation("User {UserId} logged in", user.Id);
 
         return new AuthResponseDto
         {

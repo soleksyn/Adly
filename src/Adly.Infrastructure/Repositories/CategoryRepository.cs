@@ -16,6 +16,9 @@ public class CategoryRepository : ICategoryRepository
 
     public async Task<List<Category>> GetAllAsync()
     {
-        return await _db.Categories.OrderBy(c => c.Name).ToListAsync();
+        return await _db.Categories
+            .Include(c => c.SubCategories)
+            .OrderBy(c => c.Name)
+            .ToListAsync();
     }
 }

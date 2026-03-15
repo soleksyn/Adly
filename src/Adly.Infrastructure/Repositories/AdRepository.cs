@@ -15,7 +15,7 @@ public class AdRepository : IAdRepository
         _db = db;
     }
 
-    public async Task<List<Ad>> GetAllAsync(int? categoryId, AdType? type, string? search, string? city, decimal? minPrice, decimal? maxPrice, int? subCategoryId)
+    public async Task<List<Ad>> GetFilteredAsync(int? categoryId, AdType? type, string? search, string? city, decimal? minPrice, decimal? maxPrice, int? subCategoryId)
     {
         var query = _db.Ads
             .Include(a => a.Category)

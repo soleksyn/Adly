@@ -1,7 +1,6 @@
 using System.Security.Claims;
 using Adly.Application.DTOs;
 using Adly.Application.Interfaces;
-using Adly.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,16 +18,9 @@ public class AdsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<AdDto>>> GetAll(
-        [FromQuery] int? categoryId,
-        [FromQuery] AdType? type,
-        [FromQuery] string? search,
-        [FromQuery] string? city,
-        [FromQuery] decimal? minPrice,
-        [FromQuery] decimal? maxPrice,
-        [FromQuery] int? subCategoryId)
+    public async Task<ActionResult<List<AdDto>>> GetFiltered([FromQuery] AdFilterDto filter)
     {
-        var ads = await _adService.GetAllAsync(categoryId, type, search, city, minPrice, maxPrice, subCategoryId);
+        var ads = await _adService.GetFilteredAsync(filter);
         return Ok(ads);
     }
 

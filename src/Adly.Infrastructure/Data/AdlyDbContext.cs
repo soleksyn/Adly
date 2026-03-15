@@ -34,6 +34,8 @@ public class AdlyDbContext : DbContext
         {
             e.Property(a => a.Title).HasMaxLength(200);
             e.Property(a => a.Description).HasMaxLength(4000);
+            e.HasIndex(a => a.Title);
+            e.HasIndex(a => a.City);
             e.HasOne(a => a.Category).WithMany(c => c.Ads).HasForeignKey(a => a.CategoryId);
             e.HasOne(a => a.SubCategory).WithMany().HasForeignKey(a => a.SubCategoryId).OnDelete(DeleteBehavior.Restrict);
             e.HasOne(a => a.User).WithMany(u => u.Ads).HasForeignKey(a => a.UserId);

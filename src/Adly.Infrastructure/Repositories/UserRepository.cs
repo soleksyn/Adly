@@ -16,7 +16,12 @@ public class UserRepository : IUserRepository
 
     public async Task<User?> GetByIdAsync(int id)
     {
-        return await _db.Users.FindAsync(id);
+        return await _db.Users
+            .Include(u => u.Ads)
+                .ThenInclude(a => a.Category)
+            .Include(u => u.Ads)
+                .ThenInclude(a => a.SubCategory)
+            .FirstOrDefaultAsync(u => u.Id == id);
     }
 
     public async Task<User?> GetByEmailAsync(string email)
