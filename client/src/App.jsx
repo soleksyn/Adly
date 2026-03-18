@@ -16,8 +16,15 @@ import Saved from './pages/Saved';
 
 function RootRoute() {
   const { user, loading } = useAuth();
-  if (loading) return null;
+  if (loading) return <div className="text-center py-20 text-sm text-[var(--color-primary)]">Loading...</div>;
   return user ? <Navigate to="/ads" replace /> : <Landing />;
+}
+
+function ProtectedRoute({ children }) {
+  const { user, loading } = useAuth();
+  if (loading) return <div className="text-center py-20 text-sm text-[var(--color-primary)]">Loading...</div>;
+  if (!user) return <Navigate to="/login" replace />;
+  return children;
 }
 
 export default function App() {
@@ -34,11 +41,11 @@ export default function App() {
                 <Route path="/ads" element={<Home />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
-                <Route path="/ads/create" element={<CreateAd />} />
+                <Route path="/ads/create" element={<ProtectedRoute><CreateAd /></ProtectedRoute>} />
                 <Route path="/ads/:id" element={<AdDetail />} />
-                <Route path="/ads/:id/edit" element={<EditAd />} />
+                <Route path="/ads/:id/edit" element={<ProtectedRoute><EditAd /></ProtectedRoute>} />
                 <Route path="/profile/:id" element={<Profile />} />
-                <Route path="/saved" element={<Saved />} />
+                <Route path="/saved" element={<ProtectedRoute><Saved /></ProtectedRoute>} />
               </Routes>
             </div>
           </BrowserRouter>

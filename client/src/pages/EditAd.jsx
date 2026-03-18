@@ -20,7 +20,7 @@ const EditAdSchema = Yup.object().shape({
   status: Yup.number().required(),
 });
 
-const inputBase = 'w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all';
+
 
 export default function EditAd() {
   const { id } = useParams();
@@ -99,12 +99,12 @@ export default function EditAd() {
           validationSchema={EditAdSchema}
           onSubmit={handleSubmit}
         >
-          {({ errors, touched, values, setFieldValue }) => (
+          {({ values }) => (
             <Form className="space-y-6">
-              {/* Status Section */}
+
               <div className="p-5 bg-gray-50 rounded-2xl">
                 <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Ad Status</label>
-                <Field name="status" as="select" className={`${inputBase} bg-white shadow-sm`}>
+                <Field name="status" as="select" className={`w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all bg-white shadow-sm`}>
                   <option value={0}>Active</option>
                   <option value={1}>Paused</option>
                   <option value={2}>Archived</option>
@@ -114,14 +114,14 @@ export default function EditAd() {
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium mb-1.5 text-gray-600">Title</label>
-                  <Field name="title" className={`${inputBase} bg-gray-50`} placeholder="Title" />
+                  <Field name="title" className={`w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all bg-gray-50`} placeholder="Title" />
                   <ErrorMessage name="title" component="div" className="text-red-400 text-xs mt-1" />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium mb-1.5 text-gray-600">Category</label>
-                    <Field name="categoryId" as="select" className={`${inputBase} bg-gray-50`}>
+                    <Field name="categoryId" as="select" className={`w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all bg-gray-50`}>
                       <option value="">Select Category</option>
                       {categories.map((c) => (
                         <option key={c.id} value={c.id}>{c.name}</option>
@@ -137,7 +137,7 @@ export default function EditAd() {
                     return (
                       <div>
                         <label className="block text-sm font-medium mb-1.5 text-gray-600">Subcategory</label>
-                        <Field name="subCategoryId" as="select" className={`${inputBase} bg-gray-50`}>
+                        <Field name="subCategoryId" as="select" className={`w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all bg-gray-50`}>
                           <option value="">All {selectedCat.name}</option>
                           {subs.map((sc) => (
                             <option key={sc.id} value={sc.id}>{sc.name}</option>
@@ -150,14 +150,14 @@ export default function EditAd() {
 
                 <div>
                   <label className="block text-sm font-medium mb-1.5 text-gray-600">Description</label>
-                  <Field name="description" as="textarea" rows={6} className={`${inputBase} bg-gray-50 resize-none`} placeholder="Description" />
+                  <Field name="description" as="textarea" rows={6} className={`w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all bg-gray-50 resize-none`} placeholder="Description" />
                   <ErrorMessage name="description" component="div" className="text-red-400 text-xs mt-1" />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium mb-1.5 text-gray-600">Type</label>
-                    <Field name="type" as="select" className={`${inputBase} bg-gray-50`}>
+                    <Field name="type" as="select" className={`w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all bg-gray-50`}>
                       <option value={0}>Commercial</option>
                       <option value={1}>Non-Commercial</option>
                     </Field>
@@ -166,7 +166,7 @@ export default function EditAd() {
                   {Number(values.type) === 0 && (
                     <div>
                       <label className="block text-sm font-medium mb-1.5 text-gray-600">Price ($)</label>
-                      <Field name="price" type="number" step="0.01" className={`${inputBase} bg-gray-50`} placeholder="0.00" />
+                      <Field name="price" type="number" step="0.01" className={`w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all bg-gray-50`} placeholder="0.00" />
                       <ErrorMessage name="price" component="div" className="text-red-400 text-xs mt-1" />
                     </div>
                   )}
@@ -174,7 +174,7 @@ export default function EditAd() {
 
                 <div>
                   <label className="block text-sm font-medium mb-1.5 text-gray-600">City</label>
-                  <Field name="city" className={`${inputBase} bg-gray-50`} placeholder="City (optional)" />
+                  <Field name="city" className={`w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all bg-gray-50`} placeholder="City (optional)" />
                 </div>
               </div>
 

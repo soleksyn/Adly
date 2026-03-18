@@ -7,7 +7,7 @@ export const authApi = {
 };
 
 export const adsApi = {
-  getAll: (params) => api.get('/ads', { params }),
+  getAll: (params, config = {}) => api.get('/ads', { params, ...config }),
   getById: (id) => api.get(`/ads/${id}`),
   getByUser: (userId) => api.get(`/ads/user/${userId}`),
   getSimilar: (id) => api.get(`/ads/${id}/similar`),

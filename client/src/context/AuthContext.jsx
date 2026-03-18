@@ -1,5 +1,4 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import { authApi } from '../api';
 import { STORAGE_KEYS } from '../constants';
 
 const AuthContext = createContext(null);
@@ -12,7 +11,13 @@ export function AuthProvider({ children }) {
     const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
     const userData = localStorage.getItem(STORAGE_KEYS.USER);
     if (token && userData) {
-      setUser(JSON.parse(userData));
+      try {
+        setUser(JSON.parse(userData));
+      } catch {
+        localStorage.removeItem(STORAGE_KEYS.TOKEN);
+        localStorage.removeItem(STORAGE_KEYS.USER);
+        setUser(null);
+      }
     }
     setLoading(false);
   }, []);

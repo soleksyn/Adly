@@ -13,16 +13,22 @@ export default function AdDetail() {
   const [ad, setAd] = useState(null);
   const [similar, setSimilar] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     setLoading(true);
+    setError('');
     adsApi.getById(id)
       .then((res) => {
         setAd(res.data);
         return adsApi.getSimilar(id);
       })
       .then((res) => setSimilar(res.data))
-      .catch(() => {})
+      .catch(() => {
+        setError('Failed to load ad');
+        setAd(null);
+        setSimilar([]);
+      })
       .finally(() => setLoading(false));
   }, [id]);
 
@@ -33,6 +39,7 @@ export default function AdDetail() {
   };
 
   if (loading) return <div className="text-center py-20 text-sm text-[var(--color-primary)]">Loading...</div>;
+  if (error) return <div className="text-center py-20 text-gray-400">{error}</div>;
   if (!ad) return <div className="text-center py-20 text-gray-400">Ad not found</div>;
 
   const isCommercial = ad.type === AD_TYPES.COMMERCIAL || ad.type === 'Commercial';
@@ -46,7 +53,7 @@ export default function AdDetail() {
 
       <div className="bg-white rounded-2xl p-8 mb-6 relative border border-[var(--color-primary-border)]">
 
-        {/* Header */}
+
         <div className="flex items-start justify-between gap-4 mb-4">
           <h1 className="text-2xl font-bold leading-snug text-[var(--color-dark)]">{ad.title}</h1>
           <div className="flex flex-col items-end gap-1.5 pt-1">
@@ -59,7 +66,7 @@ export default function AdDetail() {
           </div>
         </div>
 
-        {/* Meta */}
+
         <div className="flex flex-wrap items-center gap-2 mb-6 text-sm text-gray-400">
           <span className="font-medium px-3 py-1 rounded-full text-xs bg-[var(--color-primary-light)] text-[var(--color-primary)]">
             {ad.categoryName}{ad.subCategoryName && ` · ${ad.subCategoryName}`}
@@ -74,10 +81,10 @@ export default function AdDetail() {
           <span>{new Date(ad.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
         </div>
 
-        {/* Description */}
+
         <p className="text-gray-600 whitespace-pre-wrap leading-relaxed mb-8">{ad.description}</p>
 
-        {/* Footer: author + owner actions */}
+
         <div className="pt-5 flex items-center justify-between border-t border-[var(--color-primary-light)]">
           <span className="text-sm text-gray-400">
             Posted by{' '}
@@ -100,7 +107,7 @@ export default function AdDetail() {
         </div>
       </div>
 
-      {/* Similar ads */}
+
       {similar.length > 0 && (
         <div>
           <h2 className="text-base font-semibold mb-4 text-[var(--color-dark)]">Similar Ads</h2>

@@ -26,7 +26,7 @@ export default function Landing() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-[var(--color-app-bg)]">
 
-      {/* Background radial decorators */}
+
       <div
         className="pointer-events-none fixed -top-32 -left-32 w-[600px] h-[600px] rounded-full opacity-10"
         style={{
@@ -40,7 +40,7 @@ export default function Landing() {
         }}
       />
 
-      {/* Hero */}
+
       <section className="relative max-w-5xl mx-auto px-6 pt-24 pb-20 text-center">
         <div
           className="inline-block text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-6 bg-[var(--color-primary-light)] text-[var(--color-primary-hover)]"
@@ -73,7 +73,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Features */}
+
       <section className="max-w-5xl mx-auto px-6 pb-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {features.map((f) => (
@@ -89,7 +89,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Categories */}
+
       <section className="max-w-5xl mx-auto px-6 pb-20 text-center">
         <h2 className="text-2xl font-bold text-gray-800 mb-2">Browse by category</h2>
         <p className="text-gray-500 mb-8 text-sm">We cover all the essentials</p>
@@ -105,7 +105,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Final CTA */}
+
       <section className="max-w-5xl mx-auto px-6 pb-24">
         <div
           className="rounded-3xl text-center py-14 px-8"

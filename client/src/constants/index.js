@@ -26,7 +26,7 @@ export const AD_STATUSES = {
 };
 
 export const AD_STATUS_STYLES = {
-  [AD_STATUSES.ACTIVE]: { label: 'Active', bg: 'bg-primary/10', color: 'text-primary-hover' },
-  [AD_STATUSES.PAUSED]: { label: 'Paused', bg: 'bg-amber-400/12', color: 'text-amber-700' },
-  [AD_STATUSES.ARCHIVED]: { label: 'Archived', bg: 'bg-black/5', color: 'text-gray-400' },
+  [AD_STATUSES.ACTIVE]: { label: 'Active', classes: 'bg-[var(--color-primary-light)] text-[var(--color-primary-hover)]' },
+  [AD_STATUSES.PAUSED]: { label: 'Paused', classes: 'bg-amber-400/12 text-amber-700' },
+  [AD_STATUSES.ARCHIVED]: { label: 'Archived', classes: 'bg-black/5 text-gray-400' },
 };

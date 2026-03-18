@@ -34,7 +34,7 @@ export default function Profile() {
   };
 
   const handleDelete = async (adId) => {
-    if (!window.confirm('Delete this ad?')) return;
+    if (!window.confirm('Delete this ad?')) return
     await adsApi.remove(adId);
     setProfile((p) => ({ ...p, ads: p.ads.filter((a) => a.id !== adId) }));
   };
@@ -46,7 +46,7 @@ export default function Profile() {
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-10">
-      {/* Profile card */}
+
       <div className="bg-white rounded-2xl p-7 mb-7 flex items-center gap-5 border border-[var(--color-primary-border)]">
         <div className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold text-white shrink-0 bg-[var(--color-primary)]">
           {profile.name.charAt(0).toUpperCase()}
@@ -60,7 +60,7 @@ export default function Profile() {
         </div>
       </div>
 
-      {/* Ads header */}
+
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-lg font-semibold text-[var(--color-dark)]">
           Ads <span className="text-sm font-normal text-gray-400 ml-1">({profile.ads.length})</span>
@@ -80,32 +80,34 @@ export default function Profile() {
           {profile.ads.map((ad) => {
             const st = AD_STATUS_STYLES[ad.status] ?? AD_STATUS_STYLES[0];
             return (
-              <div key={ad.id} className="relative">
-                <AdCard ad={ad} />
+              <div key={ad.id} className="flex flex-col gap-3 h-full">
+                <div className="flex-1">
+                  <AdCard ad={ad} />
+                </div>
                 {isOwner && (
-                  <div className="absolute top-2 left-2 flex gap-1.5 items-center">
-                    <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${st.classes}`}>
-                      {st.label}
-                    </span>
-                    {ad.status !== 2 && (
-                      <button onClick={() => toggleStatus(ad)}
-                        className="text-xs font-medium px-2 py-0.5 rounded-full bg-white border cursor-pointer transition-colors hover:opacity-70 border-[var(--color-primary-border)] text-[var(--color-primary-hover)]"
-                        title={ad.status === 0 ? 'Pause' : 'Activate'}>
-                        {ad.status === 0 ? '⏸' : '▶'}
+                  <div className="flex justify-between items-center px-2">
+                    <div className="flex gap-2 items-center">
+                      <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${st.classes}`}>
+                        {st.label}
+                      </span>
+                      {ad.status !== 2 && (
+                        <button onClick={() => toggleStatus(ad)}
+                          className="text-xs font-medium px-2.5 py-1 rounded-full bg-white border cursor-pointer transition-colors hover:opacity-70 border-[var(--color-primary-border)] text-[var(--color-primary-hover)] shadow-sm"
+                          title={ad.status === 0 ? 'Pause' : 'Activate'}>
+                          {ad.status === 0 ? '⏸' : '▶'}
+                        </button>
+                      )}
+                    </div>
+                    <div className="flex gap-2">
+                      <Link to={`/ads/${ad.id}/edit`}
+                        className="text-xs px-3 py-1 rounded-full bg-white border shadow-sm font-medium transition-colors hover:opacity-70 border-[var(--color-primary-border)] text-[var(--color-primary-hover)]">
+                        Edit
+                      </Link>
+                      <button onClick={() => handleDelete(ad.id)}
+                        className="text-xs px-3 py-1 rounded-full bg-red-50 shadow-sm border border-red-100 font-medium text-red-400 cursor-pointer hover:bg-red-100 transition-colors">
+                        Delete ✕
                       </button>
-                    )}
-                  </div>
-                )}
-                {isOwner && (
-                  <div className="absolute top-2 right-2 flex gap-1.5">
-                    <Link to={`/ads/${ad.id}/edit`}
-                      className="text-xs px-2 py-0.5 rounded-full bg-white border font-medium transition-colors hover:opacity-70 border-[var(--color-primary-border)] text-[var(--color-primary-hover)]">
-                      Edit
-                    </Link>
-                    <button onClick={() => handleDelete(ad.id)}
-                      className="text-xs px-2 py-0.5 rounded-full bg-red-50 border border-red-100 font-medium text-red-400 cursor-pointer hover:opacity-70">
-                      ✕
-                    </button>
+                    </div>
                   </div>
                 )}
               </div>

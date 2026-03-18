@@ -26,13 +26,11 @@
     color: #1A202C;
   }
 
-  /* Prevent browser link color bleeding into wrapped card content */
   a {
     color: inherit;
     text-decoration: none;
   }
 
-  /* Focus rings instead of hard borders */
   button:focus-visible, input:focus, select:focus, textarea:focus {
     outline: 2px solid rgba(0, 200, 150, 0.4);
     outline-offset: 1px;

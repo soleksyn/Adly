@@ -1,7 +1,7 @@
 export default function Logo() {
   return (
     <div className="flex items-center gap-2.5">
-      {/* Icon */}
+
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="36" height="36" rx="10" fill="url(#adly-grad)" />
         <text
@@ -23,7 +23,7 @@ export default function Logo() {
           </linearGradient>
         </defs>
       </svg>
-      {/* Wordmark */}
+
       <span className="text-[1.4rem] font-bold tracking-[-0.5px] text-[var(--color-dark)]">
         Adly
       </span>

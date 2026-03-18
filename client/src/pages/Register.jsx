@@ -4,7 +4,6 @@ import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { authApi } from '../api';
 import { useAuth } from '../context/AuthContext';
-import Input from '../components/ui/Input';
 import Button from '../components/ui/Button';
 
 const RegisterSchema = Yup.object().shape({
@@ -23,7 +22,7 @@ const RegisterSchema = Yup.object().shape({
     .required('Password is required'),
 });
 
-const inputBase = 'w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all';
+
 
 const calculateStrength = (pass) => {
   if (!pass) return 0;
@@ -88,27 +87,27 @@ export default function Register() {
                   <div>
                     <label className="block text-sm font-medium mb-1.5 text-gray-600">Name</label>
                     <Field name="name" type="text" placeholder="Your Name"
-                      className={`${inputBase} bg-gray-50 ${errors.name && touched.name ? 'border-red-400' : ''}`} />
+                      className={`w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all bg-gray-50 ${errors.name && touched.name ? 'border-red-400' : ''}`} />
                     <ErrorMessage name="name" component="div" className="text-red-400 text-xs mt-1" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-1.5 text-gray-600">Email</label>
                     <Field name="email" type="email" placeholder="email@example.com"
-                      className={`${inputBase} bg-gray-50 ${errors.email && touched.email ? 'border-red-400' : ''}`} />
+                      className={`w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all bg-gray-50 ${errors.email && touched.email ? 'border-red-400' : ''}`} />
                     <ErrorMessage name="email" component="div" className="text-red-400 text-xs mt-1" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-1.5 text-gray-600">Password</label>
                     <Field name="password" type="password" placeholder="At least 6 chars, 1 letter, 1 number"
-                      className={`${inputBase} bg-gray-50 ${errors.password && touched.password ? 'border-red-400' : ''}`} />
-                    
-                    {/* Password Strength Meter */}
+                      className={`w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all bg-gray-50 ${errors.password && touched.password ? 'border-red-400' : ''}`} />
+
+
                     {values.password && (
                       <div className="mt-2">
                         <div className="flex gap-1 mb-1">
                           {[1, 2, 3, 4].map((level) => (
                             <div key={level} className="h-1.5 flex-1 rounded-full transition-all duration-300"
-                                 style={{ backgroundColor: level <= strength ? strengthColors[strength] : '#e5e7eb' }} />
+                              style={{ backgroundColor: level <= strength ? strengthColors[strength] : '#e5e7eb' }} />
                           ))}
                         </div>
                         <div className="text-xs text-right" style={{ color: strengthColors[strength] }}>

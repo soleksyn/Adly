@@ -21,7 +21,7 @@ export default function Home() {
   const [sortBy, setSortBy] = useState('newest');
   const { debouncedSearch } = useSearch();
 
-  // Sync search from Navbar into filters
+
   useEffect(() => {
     setFilters((prev) => ({ ...prev, search: debouncedSearch }));
   }, [debouncedSearch]);
@@ -50,7 +50,7 @@ export default function Home() {
     return () => controller.abort();
   }, [filters]);
 
-  // Client-side sorting
+
   const sortedAds = useMemo(() => {
     const sorted = [...ads];
     switch (sortBy) {
@@ -77,10 +77,10 @@ export default function Home() {
   return (
     <div className="max-w-[1400px] mx-auto px-6 py-6">
       <div className="flex gap-6">
-        {/* Left sidebar */}
+
         <FilterSidebar categories={categories} filters={filters} onChange={setFilters} />
 
-        {/* Main content */}
+
         <main className="flex-1 min-w-0">
           <div className="flex items-start justify-between mb-5">
             <div>
@@ -88,7 +88,7 @@ export default function Home() {
               <p className="text-gray-400 text-sm mt-0.5">Find what you are looking for, or post your own ad</p>
             </div>
 
-            {/* Sort dropdown */}
+
             <div className="relative shrink-0">
               <select
                 value={sortBy}
@@ -99,9 +99,7 @@ export default function Home() {
                   <option key={opt.value} value={opt.value}>{opt.label}</option>
                 ))}
               </select>
-              <svg className="absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
+              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-gray-400 pointer-events-none">🔽</span>
             </div>
           </div>
 

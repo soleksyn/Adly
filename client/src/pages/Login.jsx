@@ -12,7 +12,7 @@ const LoginSchema = Yup.object().shape({
   password: Yup.string().min(6, 'Password is at least 6 characters').required('Password is required'),
 });
 
-const inputBase = 'w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all';
+
 
 export default function Login() {
   const [serverError, setServerError] = useState('');
@@ -48,19 +48,19 @@ export default function Login() {
           )}
 
           <Formik initialValues={{ email: '', password: '' }} validationSchema={LoginSchema} onSubmit={handleSubmit}>
-            {({ errors, touched }) => (
+            {() => (
               <Form className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium mb-1.5 text-gray-600">Email</label>
                   <Field name="email" type="email" placeholder="email@example.com"
-                    className={`${inputBase} bg-gray-50`} />
+                    className={`w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all bg-gray-50`} />
                   <ErrorMessage name="email" component="div" className="text-red-400 text-xs mt-1" />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium mb-1.5 text-gray-600">Password</label>
                   <Field name="password" type="password" placeholder="••••••••"
-                    className={`${inputBase} bg-gray-50`} />
+                    className={`w-full px-4 py-2.5 rounded-[14px] text-sm focus:outline-none transition-all bg-gray-50`} />
                   <ErrorMessage name="password" component="div" className="text-red-400 text-xs mt-1" />
                 </div>
 

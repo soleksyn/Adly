@@ -17,12 +17,9 @@ export default function Navbar() {
           <Logo />
         </Link>
 
-        {/* Global search — visible on /ads */}
         {isHome && (
           <div className="flex-1 max-w-xl mx-auto relative">
-            <svg className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-gray-400 pointer-events-none opacity-70">🔍</span>
             <input
               type="text"
               value={searchTerm}
@@ -32,9 +29,7 @@ export default function Navbar() {
             />
             {searchTerm && (
               <button onClick={clearSearch} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer">
-                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                <span className="text-sm opacity-70">✖️</span>
               </button>
             )}
           </div>
@@ -56,7 +51,7 @@ export default function Navbar() {
                 to="/ads/create"
                 className="flex items-center gap-1.5 px-5 py-2.5 rounded-[20px] font-medium text-white transition-opacity hover:opacity-90 bg-[var(--color-primary)]"
               >
-                <span className="text-lg leading-none">+</span> Дати оголошення
+                <span className="text-lg leading-none">+</span> Add ad
               </Link>
               <Link
                 to={`/profile/${user.userId}`}
@@ -70,9 +65,7 @@ export default function Navbar() {
                 className="text-gray-400 hover:text-red-400 transition-colors cursor-pointer ml-1"
                 title="Logout"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                </svg>
+                <span className="text-lg">🚪</span>
               </button>
             </>
           ) : (
@@ -81,13 +74,13 @@ export default function Navbar() {
                 to="/login"
                 className="px-6 py-2.5 rounded-[20px] font-medium transition-all border border-[var(--color-primary-border)] text-[var(--color-primary)] hover:bg-[var(--color-primary-light)]"
               >
-                Увійти
+                Login
               </Link>
               <Link
                 to="/register"
                 className="flex items-center gap-1.5 px-5 py-2.5 rounded-[20px] font-medium text-white transition-opacity hover:opacity-90 bg-[var(--color-primary)]"
               >
-                <span className="text-lg leading-none">+</span> Дати оголошення
+                <span className="text-lg leading-none">+</span> Add ad
               </Link>
             </>
           )}
